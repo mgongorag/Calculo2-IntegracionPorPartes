@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cálculo 2: Integración por Partes</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#003366', 
+                        'secondary': '#FFD700', 
+                        'accent': '#CC0000', 
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    } 
+                }
+            }
+        }
+
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <style>
+        .math-container {
+            background-color: #f7f7f7;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #003366;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 0.75rem;
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <nav class="bg-primary shadow-lg sticky top-0 z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-white text-xl font-bold">Cálculo 2</span>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="showSection('home')" class="nav-link text-secondary hover:text-white px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Inicio
+                    </button>
+                    <button onclick="showSection('examples')" class="nav-link text-white hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Ejemplos
+                    </button>
+                    <button onclick="showSection('applications')" class="nav-link text-white hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Aplicaciones
+                    </button>
+                    <button onclick="showSection('videos')" class="nav-link text-white hover:text-secondary px-3 py-2 rounded-md text-sm font-medium transition duration-150 ease-in-out">
+                        Videos Explicativos
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <section id="home" class="content-section">
+            <header class="bg-white p-8 rounded-xl shadow-2xl mb-12 text-center border-b-4 border-accent">
+                <h1 class="text-5xl font-extrabold text-primary mb-2">Integración por Partes</h1>
+                <p class="text-xl text-gray-600">Una herramienta esencial en el Cálculo Integral.</p>
+            </header>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-1 bg-white p-6 rounded-xl shadow-lg h-full">
+                    <h2 class="text-2xl font-bold text-accent mb-4 border-b pb-2">Mi Información</h2>
+                    <ul class="space-y-2 text-lg">
+                        <li><span class="font-semibold">Nombre:</span> Miguel Angel Góngora García</li>
+                        <li><span class="font-semibold">Carnet:</span> 9941-15-18129</li>
+                        <li><span class="font-semibold">Curso:</span> Cálculo 2</li>
+                    </ul>
+                </div>
+
+                <div class="lg:col-span-2 space-y-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-bold text-primary mb-4 border-b pb-2">¿Qué es la Integración por Partes?</h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            La Integración por Partes es una técnica fundamental que nos permite calcular la integral de un producto de funciones, es decir, integrales de la forma $\int f(x)g(x) \, dx$. Se basa en la regla de la derivada de un producto.
+                        </p>
+                        <p class="mt-4 text-gray-700 leading-relaxed">
+                            Su importancia radica en que transforma una integral aparentemente compleja en otra que es más sencilla de resolver, a menudo una que involucra solo un tipo de función o una integral de tabla conocida. Es especialmente útil cuando el integrando contiene productos de funciones algebraicas y funciones trascendentales (exponenciales, logarítmicas, trigonométricas).
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-bold text-primary mb-4 border-b pb-2">Fórmula y Método</h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            El método se resume en la famosa fórmula:
+                        </p>
+                        <div class="math-container">
+                            $$\int u \, dv = uv - \int v \, du$$
+                        </div>
+                        <p class="text-gray-700 leading-relaxed">
+                            Para aplicar este método, debemos seguir los siguientes pasos:
+                            <ol class="list-decimal list-inside ml-4 mt-2 space-y-1">
+                                <li>Identificar $u$ y $dv$: Dividir el integrando $\left(f(x)g(x)dx\right)$ en dos partes: una función a la que llamaremos $u$ y el resto, incluyendo $dx$, que llamaremos $dv$.</li>
+                                <li>Calcular $du$ y $v$: Derivar $u$ para encontrar $du$ e integrar $dv$ para encontrar $v$.</li>
+                                <li>Aplicar la Fórmula: Sustituir los valores de $u$, $v$, $du$ y $dv$ en la fórmula: $uv - \int v \, du$.</li>
+                                <li>Evaluar la Nueva Integral: Resolver la integral resultante $\int v \, du$. El objetivo es que esta nueva integral sea más sencilla que la original.</li>
+                            </ol>
+                        </p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h2 class="text-2xl font-bold text-primary mb-4 border-b pb-2">La Técnica Mnemotécnica LIATE</h2>
+                        <p class="text-gray-700 leading-relaxed">
+                            Elegir correctamente qué parte será $u$ y cuál $dv$ es crucial. Un truco muy efectivo para la mayoría de los casos es la regla LIATE. Esta regla sugiere la siguiente jerarquía para elegir la función que debe ser $u$:
+                        </p>
+                        <ul class="list-disc list-inside ml-4 mt-2 space-y-1 font-semibold text-gray-700">
+                            <li class="text-accent">Logarithmic functions (Funciones Logarítmicas, ej: $\ln(x)$)</li>
+                            <li class="text-accent">Inverse trigonometric functions (Funciones Trigonométricas Inversas, ej: $\arctan(x)$)</li>
+                            <li class="text-accent">Algebraic functions (Funciones Algebraicas/Polinómicas, ej: $x^2$, $3x$)</li>
+                            <li class="text-accent">Trigonometric functions (Funciones Trigonométricas, ej: $\sin(x)$, $\cos(x)$)</li>
+                            <li class="text-accent">Exponential functions (Funciones Exponenciales, ej: $e^x$, $2^x$)</li>
+                        </ul>
+                        <p class="mt-4 text-gray-700 leading-relaxed">
+                            La función que aparezca primero en la lista (de L a E) será la que se asigna a $u$, y el resto (incluyendo $dx$) será $dv$.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="content-section hidden">
+            <h1 class="text-4xl font-extrabold text-primary mb-8 border-b-2 border-accent pb-2">Ejemplos Resueltos con Integración por Partes</h1>
+
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-primary mb-4">Ejemplo 1: Integración Sencilla</h2>
+                <p class="text-lg font-semibold mb-3">Calcular la integral: $\int x e^{2x} \, dx$</p>
+
+                <div class="math-container">
+                    $$\int x e^{2x} \, dx$$
+                </div>
+
+                <h3 class="text-xl font-semibold text-accent mt-6">Paso 1: Aplicar LIATE</h3>
+                <p class="text-gray-700">
+                    Tenemos una función Algebraica ($x$) y una Exponencial ($e^{2x}$). Según LIATE, la función Algebraica ($x$) tiene mayor prioridad.
+                    <ul class="list-disc list-inside ml-4 mt-2">
+                        <li>Elegimos $\mathbf{u = x}$ (Algebraica)</li>
+                        <li>El resto es $\mathbf{dv = e^{2x} \, dx}$ (Exponencial)</li>
+                    </ul>
+                </p>
+
+                <h3 class="text-xl font-semibold text-accent mt-4">Paso 2: Encontrar $du$ y $v$</h3>
+                <p class="text-gray-700">
+                    Derivamos $u$ e integramos $dv$:
+                    <ul class="list-disc list-inside ml-4 mt-2">
+                        <li>Derivando $u$: $\mathbf{du = dx}$</li>
+                        <li>Integrando $dv$: $\mathbf{v = \int e^{2x} \, dx = \frac{1}{2} e^{2x}}$</li>
+                    </ul>
+                </p>
+
+                <h3 class="text-xl font-semibold text-accent mt-4">Paso 3: Aplicar la Fórmula</h3>
+                <p class="text-gray-700">
+                    Sustituimos en $\int u \, dv = uv - \int v \, du$:
+                </p>
+                <div class="math-container">
+                    $$\int x e^{2x} \, dx = (x)\left(\frac{1}{2} e^{2x}\right) - \int \left(\frac{1}{2} e^{2x}\right) (dx)$$
+                    $$\int x e^{2x} \, dx = \frac{1}{2} x e^{2x} - \frac{1}{2} \int e^{2x} \, dx$$
+                </div>
+
+                <h3 class="text-xl font-semibold text-accent mt-4">Paso 4: Resolver la Integral Restante</h3>
+                <p class="text-gray-700">
+                    La integral restante es simple y se resuelve directamente:
+                </p>
+                <div class="math-container">
+                    $$\int e^{2x} \, dx = \frac{1}{2} e^{2x}$$
+                </div>
+                <p class="text-gray-700 mt-2">
+                    Sustituyendo esto en el resultado del Paso 3 y agregando la constante de integración $C$:
+                </p>
+                <div class="math-container bg-secondary/20">
+                    $$\int x e^{2x} \, dx = \frac{1}{2} x e^{2x} - \frac{1}{2} \left(\frac{1}{2} e^{2x}\right) + C$$
+                    $$\mathbf{\int x e^{2x} \, dx = \frac{1}{2} x e^{2x} - \frac{1}{4} e^{2x} + C}$$
+                </div>
+            </div>
+
+            
+            <div class="bg-white p-6 rounded-xl shadow-lg mb-8">
+                <h2 class="text-2xl font-bold text-primary mb-4">Ejemplo 2: Integración Iterada (Dos veces)</h2>
+                <p class="text-lg font-semibold mb-3">Calcular la integral: $$\int x^2 \cos(x) \, dx$$</p>
+
+                <h3 class="text-xl font-semibold text-accent mt-6">Primera Aplicación</h3>
+                <p class="text-gray-700">
+                    Tenemos una función Algebraica ($x^2$) y una Trigonométrica ($\cos(x)$). Según LIATE, elegimos:
+                    <ul class="list-disc list-inside ml-4 mt-2">
+                        <li>$\mathbf{u = x^2} \implies \mathbf{du = 2x \, dx}$</li>
+                        <li>$\mathbf{dv = \cos(x) \, dx} \implies \mathbf{v = \sin(x)}$</li>
+                    </ul>
+                </p>
+                <p class="text-gray-700 mt-2">
+                    Aplicando la fórmula $\int u \, dv = uv - \int v \, du$:
+                </p>
+                <div class="math-container">
+                    $$\int x^2 \cos(x) \, dx = x^2 \sin(x) - \int \sin(x) (2x \, dx)$$
+                    $$\int x^2 \cos(x) \, dx = x^2 \sin(x) - 2 \int x \sin(x) \, dx$$
+                </div>
+                <p class="text-gray-700 mt-2">
+                    La nueva integral $\left(\int x \sin(x) \, dx\right)$ aún requiere Integración por Partes.
+                </p>
+
+                <h3 class="text-xl font-semibold text-accent mt-6">Segunda Aplicación (en $\int x \sin(x) \, dx$)</h3>
+                <p class="text-gray-700">
+                    Para la nueva integral, elegimos nuevamente siguiendo LIATE:
+                    <ul class="list-disc list-inside ml-4 mt-2">
+                        <li>$\mathbf{u_{2} = x} \implies \mathbf{du_{2} = dx}$</li>
+                        <li>$\mathbf{dv_{2} = \sin(x) \, dx} \implies \mathbf{v_{2} = -\cos(x)}$</li>
+                    </ul>
+                </p>
+                <p class="text-gray-700 mt-2">
+                    Aplicando la fórmula:
+                </p>
+                <div class="math-container">
+                    $$\int x \sin(x) \, dx = (x)(-\cos(x)) - \int (-\cos(x)) \, dx$$
+                    $$\int x \sin(x) \, dx = -x \cos(x) + \int \cos(x) \, dx$$
+                    $$\int x \sin(x) \, dx = -x \cos(x) + \sin(x)$$
+                </div>
+
+                <h3 class="text-xl font-semibold text-accent mt-6">Resultado Final</h3>
+                <p class="text-gray-700">
+                    Sustituimos el resultado de la segunda aplicación en la ecuación original (donde teníamos $-2 \int x \sin(x) \, dx$):
+                </p>
+                <div class="math-container bg-secondary/20">
+                    $$\int x^2 \cos(x) \, dx = x^2 \sin(x) - 2 \left[ -x \cos(x) + \sin(x) \right] + C$$
+                    $$\int x^2 \cos(x) \, dx = x^2 \sin(x) + 2x \cos(x) - 2 \sin(x) + C$$
+                    $$\mathbf{\int x^2 \cos(x) \, dx = (x^2 - 2)\sin(x) + 2x \cos(x) + C}$$
+                </div>
+            </div>
+
+        </section>
+
+        <section id="applications" class="content-section hidden">
+            <h1 class="text-4xl font-extrabold text-primary mb-8 border-b-2 border-accent pb-2">Aplicaciones de la Integral Definida</h1>
+            <p class="text-lg text-gray-700 mb-6">La integración, especialmente la integral definida, es una herramienta poderosa que permite resolver problemas del mundo real en diversas áreas. Aquí se presentan algunas de sus aplicaciones clave.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <h2 class="text-2xl font-bold text-primary mb-3">1. Área entre Dos Curvas</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        El uso más fundamental de la integral definida es calcular el área de regiones planas. La fórmula general para el área entre dos curvas, $f(x)$ (la superior) y $g(x)$ (la inferior), es la siguiente:
+                    </p>
+                    <div class="math-container mt-3">
+                        $$\text{Área} = \int_a^b [f(x) - g(x)] \, dx$$
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <h2 class="text-2xl font-bold text-primary mb-3">2.Volumen de Sólidos de Revolución</h2>
+                    <p class="text-gray-700 leading-relaxed mt-4">
+                        Además, la integral es esencial para calcular el volumen de un sólido de revolución, por ejemplo, usando el método de discos (al girar una función $R(x)$ alrededor del eje $x$):
+                    </p>
+                    <div class="math-container mt-3">
+                        $$\text{Volumen} = \int_a^b \pi [R(x)]^2 \, dx$$
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <h2 class="text-2xl font-bold text-primary mb-3">3. Longitud de Arco</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Permite determinar la longitud exacta de un segmento de curva en el plano cartesiano entre dos puntos. Esta aplicación es vital en física y geometría.
+                    </p>
+                    <div class="math-container mt-3">
+                        $$\text{Longitud} = \int_a^b \sqrt{1 + \left(\frac{dy}{dx}\right)^2} \, dx$$
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <h2 class="text-2xl font-bold text-primary mb-3">4. Trabajo (Física)</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        Cuando una fuerza variable $F(x)$ actúa sobre un objeto a lo largo de una distancia, el trabajo $W$ realizado se calcula mediante una integral. Esto es común en problemas de resortes (Ley de Hooke) o el bombeo de fluidos.
+                    </p>
+                    <div class="math-container mt-3">
+                        $$\text{Trabajo} = \int_a^b F(x) \, dx$$
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-accent">
+                    <h2 class="text-2xl font-bold text-primary mb-3">5. Momentos y Centroides</h2>
+                    <p class="text-gray-700 leading-relaxed">
+                        En ingeniería y mecánica, las integrales se usan para encontrar el centro de masa de una región plana o un sólido. Esto requiere calcular los momentos ($M_x, M_y$) con respecto a los ejes para determinar el punto de equilibrio.
+                    </p>
+                    <div class="math-container mt-3">
+                        $$\bar{x} = \frac{M_y}{\text{Masa}}, \quad \bar{y} = \frac{M_x}{\text{Masa}}$$
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+        <section id="videos" class="content-section hidden">
+            <h1 class="text-4xl font-extrabold text-primary mb-8 border-b-2 border-accent pb-2">Recursos Audiovisuales</h1>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-4 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-accent mb-3">Método de Integración por Partes Cálculo - Introducción Ejercicio 1</h2>
+                <div class="video-wrapper">
+                    <iframe width="560" height="315" 
+                            src="https://www.youtube.com/embed/DePTBJ_pdJ0" 
+                            title="Video de Integración por Partes 1" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                </div>
+                    <p class="mt-3 text-sm text-gray-500 text-center"></p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg">
+                    <h2 class="text-xl font-bold text-accent mb-3">Método de Integración por Partes Cálculo - Ejercicio 2</h2>
+                    
+                    <div class="video-wrapper">
+                          <iframe width="560" height="315" 
+                            src="https://www.youtube.com/embed/yV8kLSyQxJM"
+                            title="Video de Integración por Partes 1" 
+                            frameborder="0" 
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                            allowfullscreen>
+                    </iframe>
+                    </div>
+                    <p class="mt-3 text-sm text-gray-500 text-center"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <script>
+
+        function showSection(sectionId) {
+            
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.add('hidden');
+            });
+
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+            
+            document.querySelectorAll('.nav-link').forEach(button => {
+                button.classList.remove('text-secondary', 'font-bold');
+                button.classList.add('text-white', 'hover:text-secondary');
+            });
+
+            
+            const activeLink = document.querySelector(`.nav-link[onclick="showSection('${sectionId}')"]`);
+            if (activeLink) {
+                activeLink.classList.remove('text-white', 'hover:text-secondary');
+                activeLink.classList.add('text-secondary', 'font-bold');
+            }
+
+            
+            if (window.MathJax) {
+                MathJax.typesetPromise();
+            }
+        }
+
+    
+        window.onload = () => {
+            showSection('home');
+        };
+    </script>
+</body>
+</html>
